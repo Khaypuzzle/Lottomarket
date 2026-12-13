@@ -1,0 +1,591 @@
+<style>
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at top right, #4c1d95, transparent 42%),
+        radial-gradient(circle at bottom left, #172554, transparent 45%),
+        linear-gradient(135deg, #080b17, #111827);
+    color: #f1f5f9;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.archive-page {
+    max-width: 750px;
+    margin: auto;
+    padding: 15px;
+}
+
+.archive-nav {
+    display: inline-block;
+    text-decoration: none;
+    color: #facc15;
+    padding: 10px 17px;
+    border: 1px solid rgba(250,204,21,0.3);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.05);
+    margin-bottom: 20px;
+}
+
+.archive-header {
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #312e81, #581c87, #701a75);
+    border: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 22px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.archive-header .icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.archive-header h1 {
+    color: #facc15;
+    letter-spacing: 3px;
+    font-size: 29px;
+    margin: 5px 0;
+}
+
+.archive-header h2 {
+    color: #e9d5ff;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin: 12px 0;
+}
+
+.archive-header p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.archive-label {
+    color: #94a3b8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 25px 5px 12px;
+}
+
+.day-card {
+    background: rgba(17,24,39,0.96);
+    border: 1px solid rgba(167,139,250,0.17);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.day-header {
+    padding: 15px;
+    background: linear-gradient(90deg, #4c1d95, #6b21a8, #4c1d95);
+    color: #f3e8ff;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.day-content {
+    padding: 18px;
+}
+
+.section-label {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin: 15px 0 10px;
+}
+
+.bonus-box {
+    text-align: center;
+    color: #facc15;
+    background: rgba(250,204,21,0.08);
+    border: 1px solid rgba(250,204,21,0.25);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.number-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin: 10px 0 17px;
+}
+
+.prediction-ball {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #7c3aed, #4c1d95);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.two-sure .prediction-ball {
+    background: linear-gradient(145deg, #059669, #065f46);
+}
+
+.best-three .prediction-ball {
+    background: linear-gradient(145deg, #2563eb, #1e40af);
+}
+
+.best-five .prediction-ball {
+    background: linear-gradient(145deg, #db2777, #831843);
+}
+
+.result-box {
+    background: rgba(6,95,70,0.14);
+    border: 1px solid rgba(52,211,153,0.25);
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.result-title {
+    color: #6ee7b7;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.result-date {
+    color: #94a3b8;
+    text-align: center;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.winning-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.win-ball {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #059669, #064e3b);
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.pball {
+    background: linear-gradient(145deg, #f59e0b, #92400e);
+    border: 2px solid #fde68a;
+}
+
+.drop-box {
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(139,92,246,0.12);
+    color: #c4b5fd;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+.comments-card {
+    text-align: center;
+    padding: 25px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #312e81, #581c87);
+    border: 1px solid rgba(250,204,21,0.25);
+    margin-top: 25px;
+}
+
+.comments-card h2 {
+    color: #facc15;
+    font-size: 23px;
+    letter-spacing: 2px;
+    margin-top: 0;
+}
+
+.comments-card p {
+    color: #e2e8f0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.comments-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #111827;
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.archive-footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 25px 10px;
+}
+</style>
+
+<div class="archive-page">
+
+<a href="previous.html" class="archive-nav">← PREVIOUS WINNING RECORDS</a>
+
+<div class="archive-header">
+    <div class="icon">🌙</div>
+    <h1>UK49'S</h1>
+    <h2>TEA TIME FORECAST ARCHIVE</h2>
+    <p>
+        Historical Forecasts • Winning Results • Drop Analysis<br>
+        Review previous selections and draw outcomes.
+    </p>
+</div>
+
+<div class="archive-label">
+    📊 TEA TIME FORECAST HISTORY
+</div>
+
+
+<!-- MONDAY -->
+
+<div class="day-card">
+<div class="day-header">MONDAY • TEA TIME</div>
+<div class="day-content">
+
+<div class="section-label">BONUS + PBALL</div>
+<div class="bonus-box">[[*41*]]</div>
+
+<div class="section-label">TWO SURE</div>
+<div class="number-group two-sure">
+<span class="prediction-ball">[[41]]</span>
+<span class="prediction-ball">[[9]]</span>
+</div>
+
+<div class="section-label">BEST THREE</div>
+<div class="number-group best-three">
+<span class="prediction-ball">[[9]]</span>
+<span class="prediction-ball">[[41]]</span>
+<span class="prediction-ball">[[2]]</span>
+</div>
+
+<div class="section-label">BEST FIVE</div>
+<div class="number-group best-five">
+<span class="prediction-ball">[[2]]</span>
+<span class="prediction-ball">[[27]]</span>
+<span class="prediction-ball">[[41]]</span>
+<span class="prediction-ball">[[37]]</span>
+<span class="prediction-ball">[[9]]</span>
+</div>
+
+<div class="result-box">
+<div class="result-title">🏆 UK49'S TEA TIME RESULT</div>
+<div class="result-date">07/12/2026</div>
+<div class="winning-numbers">
+<span class="win-ball">1</span>
+<span class="win-ball">2</span>
+<span class="win-ball">9</span>
+<span class="win-ball">10</span>
+<span class="win-ball">19</span>
+<span class="win-ball">21</span>
+<span class="win-ball pball">41</span>
+</div>
+<div class="drop-box">((41 PB)) ((2)) ((9)) √ DROP</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- TUESDAY -->
+
+<div class="day-card">
+<div class="day-header">TUESDAY • TEA TIME</div>
+<div class="day-content">
+
+<div class="section-label">BONUS + PBALL</div>
+<div class="bonus-box">[[*25*]]</div>
+
+<div class="section-label">TWO SURE</div>
+<div class="number-group two-sure">
+<span class="prediction-ball">[[25]]</span>
+<span class="prediction-ball">[[6]]</span>
+</div>
+
+<div class="section-label">BEST THREE</div>
+<div class="number-group best-three">
+<span class="prediction-ball">[[25]]</span>
+<span class="prediction-ball">[[6]]</span>
+<span class="prediction-ball">[[41]]</span>
+</div>
+
+<div class="section-label">BEST FIVE</div>
+<div class="number-group best-five">
+<span class="prediction-ball">[[25]]</span>
+<span class="prediction-ball">[[6]]</span>
+<span class="prediction-ball">[[19]]</span>
+<span class="prediction-ball">[[41]]</span>
+<span class="prediction-ball">[[22]]</span>
+</div>
+
+<div class="result-box">
+<div class="result-title">🏆 UK49'S TEA TIME RESULT</div>
+<div class="result-date">08/12/2026</div>
+<div class="winning-numbers">
+<span class="win-ball">6</span>
+<span class="win-ball">15</span>
+<span class="win-ball">20</span>
+<span class="win-ball">28</span>
+<span class="win-ball">39</span>
+<span class="win-ball">41</span>
+<span class="win-ball pball">25</span>
+</div>
+<div class="drop-box">((25 PB)) ((6)) ((41)) √ DROP</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- WEDNESDAY -->
+
+<div class="day-card">
+<div class="day-header">WEDNESDAY • TEA TIME</div>
+<div class="day-content">
+
+<div class="section-label">BONUS + PBALL</div>
+<div class="bonus-box">[[*21*]]</div>
+
+<div class="section-label">TWO SURE</div>
+<div class="number-group two-sure">
+<span class="prediction-ball">[[12]]</span>
+<span class="prediction-ball">[[21]]</span>
+</div>
+
+<div class="section-label">BEST THREE</div>
+<div class="number-group best-three">
+<span class="prediction-ball">[[12]]</span>
+<span class="prediction-ball">[[21]]</span>
+<span class="prediction-ball">[[43]]</span>
+</div>
+
+<div class="section-label">BEST FIVE</div>
+<div class="number-group best-five">
+<span class="prediction-ball">[[12]]</span>
+<span class="prediction-ball">[[19]]</span>
+<span class="prediction-ball">[[21]]</span>
+<span class="prediction-ball">[[43]]</span>
+<span class="prediction-ball">[[48]]</span>
+</div>
+
+<div class="result-box">
+<div class="result-title">🏆 UK49'S TEA TIME RESULT</div>
+<div class="result-date">09/12/2026</div>
+<div class="winning-numbers">
+<span class="win-ball">4</span>
+<span class="win-ball">12</span>
+<span class="win-ball">17</span>
+<span class="win-ball">38</span>
+<span class="win-ball">43</span>
+<span class="win-ball">48</span>
+<span class="win-ball pball">21</span>
+</div>
+<div class="drop-box">((21 PB)) ((12)) ((43)) ((48)) √ DROP</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- THURSDAY -->
+
+<div class="day-card">
+<div class="day-header">THURSDAY • TEA TIME</div>
+<div class="day-content">
+
+<div class="section-label">BONUS + PBALL</div>
+<div class="bonus-box">[[*14*]]</div>
+
+<div class="section-label">TWO SURE</div>
+<div class="number-group two-sure">
+<span class="prediction-ball">[[5]]</span>
+<span class="prediction-ball">[[41]]</span>
+</div>
+
+<div class="section-label">BEST THREE</div>
+<div class="number-group best-three">
+<span class="prediction-ball">[[5]]</span>
+<span class="prediction-ball">[[14]]</span>
+<span class="prediction-ball">[[41]]</span>
+</div>
+
+<div class="section-label">BEST FIVE</div>
+<div class="number-group best-five">
+<span class="prediction-ball">[[5]]</span>
+<span class="prediction-ball">[[19]]</span>
+<span class="prediction-ball">[[14]]</span>
+<span class="prediction-ball">[[27]]</span>
+<span class="prediction-ball">[[41]]</span>
+</div>
+
+<div class="result-box">
+<div class="result-title">🏆 UK49'S TEA TIME RESULT</div>
+<div class="result-date">10/12/2026</div>
+<div class="winning-numbers">
+<span class="win-ball">5</span>
+<span class="win-ball">9</span>
+<span class="win-ball">16</span>
+<span class="win-ball">26</span>
+<span class="win-ball">30</span>
+<span class="win-ball">41</span>
+<span class="win-ball pball">24</span>
+</div>
+<div class="drop-box">((5)) ((41)) √ DROP</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- FRIDAY -->
+
+<div class="day-card">
+<div class="day-header">FRIDAY • TEA TIME</div>
+<div class="day-content">
+
+<div class="section-label">BONUS + PBALL</div>
+<div class="bonus-box">[[*49*]]</div>
+
+<div class="section-label">TWO SURE</div>
+<div class="number-group two-sure">
+<span class="prediction-ball">[[18]]</span>
+<span class="prediction-ball">[[49]]</span>
+</div>
+
+<div class="section-label">BEST THREE</div>
+<div class="number-group best-three">
+<span class="prediction-ball">[[18]]</span>
+<span class="prediction-ball">[[27]]</span>
+<span class="prediction-ball">[[49]]</span>
+</div>
+
+<div class="section-label">BEST FIVE</div>
+<div class="number-group best-five">
+<span class="prediction-ball">[[7]]</span>
+<span class="prediction-ball">[[18]]</span>
+<span class="prediction-ball">[[20]]</span>
+<span class="prediction-ball">[[27]]</span>
+<span class="prediction-ball">[[49]]</span>
+</div>
+
+<div class="result-box">
+<div class="result-title">🏆 UK49'S TEA TIME RESULT</div>
+<div class="result-date">11/12/2026</div>
+<div class="winning-numbers">
+<span class="win-ball">17</span>
+<span class="win-ball">20</span>
+<span class="win-ball">27</span>
+<span class="win-ball">30</span>
+<span class="win-ball">45</span>
+<span class="win-ball">47</span>
+<span class="win-ball pball">49</span>
+</div>
+<div class="drop-box">((49PB)) ((18)) ((27)) √ DROP</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- SATURDAY -->
+
+<div class="day-card">
+<div class="day-header">SATURDAY • TEA TIME</div>
+<div class="day-content">
+
+<div class="section-label">BONUS + PBALL</div>
+<div class="bonus-box">[[*26*]]</div>
+
+<div class="section-label">TWO SURE</div>
+<div class="number-group two-sure">
+<span class="prediction-ball">[[23]]</span>
+<span class="prediction-ball">[[26]]</span>
+</div>
+
+<div class="section-label">BEST THREE</div>
+<div class="number-group best-three">
+<span class="prediction-ball">[[23]]</span>
+<span class="prediction-ball">[[26]]</span>
+<span class="prediction-ball">[[37]]</span>
+</div>
+
+<div class="section-label">BEST FIVE</div>
+<div class="number-group best-five">
+<span class="prediction-ball">[[17]]</span>
+<span class="prediction-ball">[[23]]</span>
+<span class="prediction-ball">[[26]]</span>
+<span class="prediction-ball">[[37]]</span>
+<span class="prediction-ball">[[44]]</span>
+</div>
+
+<div class="result-box">
+<div class="result-title">🏆 UK49'S TEA TIME RESULT</div>
+<div class="result-date">12/12/2026</div>
+<div class="winning-numbers">
+<span class="win-ball">13</span>
+<span class="win-ball">23</span>
+<span class="win-ball">34</span>
+<span class="win-ball">37</span>
+<span class="win-ball">38</span>
+<span class="win-ball">42</span>
+<span class="win-ball pball">26</span>
+</div>
+<div class="drop-box">((26 PB)) ((23)) ((37)) √ DROP</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- COMMENTS -->
+
+<div class="comments-card">
+<h2>1,236K+ COMMENTS</h2>
+
+<p>
+Subscriber discussion and feedback area.<br>
+Only registered subscribers are permitted
+to interact on this page.
+</p>
+
+<a href="?" class="comments-btn">
+💬 ENTER COMMENTS
+</a>
+</div>
+
+<div class="archive-footer">
+LOTTO MARKET • UK49'S TEA TIME ARCHIVE
+</div>
+
+</div>
